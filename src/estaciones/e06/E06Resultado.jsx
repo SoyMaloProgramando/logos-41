@@ -16,6 +16,7 @@ import IntroEstacion, { TituloSube } from '../../components/ui/IntroEstacion.jsx
 import Boton from '../../components/ui/Boton.jsx'
 import OjoOculto from '../../components/graficos/OjoOculto.jsx'
 import { Anillos } from '../../components/graficos/Formas.jsx'
+import Identificador from '../../components/graficos/Identificador.jsx'
 import Maqueta3D from './Maqueta3D.jsx'
 import PasaPagina from './PasaPagina.jsx'
 import MiraDeCerca from './MiraDeCerca.jsx'
@@ -140,6 +141,7 @@ export default function E06Resultado() {
 
       <section className={s.final} aria-label="Frase final">
         <div className="wrap">
+          <Identificador animado titulo="LOGOS" className={s.finalIdentificador} />
           <div className={s.finalCabeza}>
             <p className="etiqueta">{resultado.firmaFinal}</p>
             <OjoOculto id="e06" tamano={28} iris="var(--naranja)" />

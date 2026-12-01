@@ -1,0 +1,67 @@
+.identificador {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.parte {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.35s var(--ease-out),
+    fill 0.3s ease;
+}
+
+/* zona invisible: el cursor activa la parte aunque pase por un hueco de la letra */
+.zona {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.animado .parte:hover {
+  transform: translateY(-7%);
+  fill: var(--acido);
+}
+
+.animado .parteO:hover {
+  transform: rotate(360deg);
+  transition:
+    transform 1.1s var(--ease-out),
+    fill 0.3s ease;
+}
+
+.entra {
+  animation: entra 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14%) skewY(6deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entra {
+    animation: none;
+  }
+
+  .animado .parteO:hover {
+    transform: none;
+  }
+}
+
+:global(html.calma) .entra {
+  animation: none;
+}

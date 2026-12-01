@@ -40,22 +40,20 @@
 .logo {
   justify-self: start;
   display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.6rem;
   padding: 0.35rem 0;
 }
 
 .logoMarca {
-  font-family: var(--f-display);
-  font-variation-settings: 'YEAR' 1979;
-  font-size: 1.45rem;
-  line-height: 1;
+  width: 5.4rem;
   color: var(--acido);
-  transition: font-variation-settings 0.5s var(--ease-out);
+  align-self: center;
+  transition: transform 0.35s var(--ease-elastica);
 }
 
 .logo:hover .logoMarca {
-  font-variation-settings: 'YEAR' 2050;
+  transform: rotate(-4deg) scale(1.06);
 }
 
 .logoEd {

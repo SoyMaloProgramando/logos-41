@@ -71,10 +71,9 @@
 }
 
 .marca {
-  font-size: clamp(3.4rem, 0.4rem + 13.6vw, 13.75rem);
-  line-height: 0.8;
+  width: min(100%, clamp(18rem, 8rem + 46vw, 54rem));
   color: var(--crema);
-  margin-left: -0.04em;
+  margin-left: -0.4%;
 }
 
 .fila {
@@ -171,7 +170,7 @@
   }
 
   .marca {
-    font-size: clamp(2.8rem, 16.6vw, 9.5rem);
+    width: min(100%, 36rem);
   }
 
   .fila {

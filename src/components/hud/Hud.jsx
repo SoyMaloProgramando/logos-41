@@ -12,6 +12,7 @@ import { useNavegacion, origenDe } from '../../context/Navegacion.jsx'
 import { useExperiencia, TOTAL_OJOS } from '../../context/Experiencia.jsx'
 import { useProgreso } from '../../lib/progreso.js'
 import Mapa from './Mapa.jsx'
+import Identificador from '../graficos/Identificador.jsx'
 import s from './Hud.module.css'
 
 export function IconoOjo({ tamano = 16 }) {
@@ -141,7 +142,7 @@ export default function Hud() {
 
       <header className={s.barra}>
         <button type="button" className={s.logo} onClick={(e) => ir(0, origenDe(e))} aria-label="LOGOS Edición 41, volver a la bienvenida">
-          <span className={s.logoMarca}>LOGOS</span>
+          <Identificador decorativo className={s.logoMarca} />
           <span className={s.logoEd}>ED. 41</span>
         </button>
 

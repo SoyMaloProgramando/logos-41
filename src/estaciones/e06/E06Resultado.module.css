@@ -185,6 +185,12 @@
   overflow: hidden;
 }
 
+.finalIdentificador {
+  width: clamp(9rem, 6rem + 10vw, 16rem);
+  margin: 0 auto 1.2rem;
+  color: var(--crema);
+}
+
 .finalCabeza {
   display: flex;
   align-items: center;

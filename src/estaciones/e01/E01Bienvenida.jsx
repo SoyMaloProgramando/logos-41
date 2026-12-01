@@ -1,9 +1,9 @@
 /*
   ESTACIÓN 01 — BIENVENIDO A LOGOS
   Portada como la página original: el ojo psicodélico a la derecha dentro de sus
-  anillos, el logotipo LOGOS enorme con desfase cromático (cada letra salta y se
-  vuelve lima al pasar el cursor), la insignia naranja, ACID GRAPHICS / PSICODELIA,
-  la invitación con su botón y la cinta lima.
+  anillos, el identificador de LOGOS grande con desfase cromático (cada parte salta
+  y se vuelve lima al pasar el cursor; la espiral gira), la insignia naranja,
+  ACID GRAPHICS / PSICODELIA, la invitación con su botón y la cinta lima.
   En la primera visita el ojo empieza cerrado y se abre.
 */
 import { useEffect, useRef, useState } from 'react'
@@ -16,7 +16,7 @@ import { leerSesion, guardarSesion } from '../../lib/almacen.js'
 import OjoAcido from '../../components/graficos/OjoAcido.jsx'
 import OjoOculto from '../../components/graficos/OjoOculto.jsx'
 import Ojo from '../../components/graficos/Ojo.jsx'
-import LetrasVivas from '../../components/ui/LetrasVivas.jsx'
+import Identificador from '../../components/graficos/Identificador.jsx'
 import Boton from '../../components/ui/Boton.jsx'
 import { Cinta, TextoCircular } from '../../components/graficos/Formas.jsx'
 import s from './E01Bienvenida.module.css'
@@ -81,12 +81,7 @@ export default function E01Bienvenida() {
 
         <h1 id="titulo-logos" className={s.marcaCaja} tabIndex={-1} data-titulo-estacion="">
           <span className="sr-only">LOGOS Edición 41</span>
-          <LetrasVivas
-            texto={bienvenida.marca}
-            className={`display cromatico ${s.marca}`}
-            retraso={base + 0.15}
-            aria-hidden="true"
-          />
+          <Identificador animado cromatico decorativo retraso={base + 0.15} className={s.marca} />
         </h1>
 
         <div className={s.fila}>

@@ -175,16 +175,11 @@
 
 .portadaMarca {
   position: absolute;
-  left: 5%;
-  right: 5%;
-  top: 4%;
-  font-family: var(--f-display);
-  font-size: 16.6cqw;
-  line-height: 0.85;
+  left: 6%;
+  right: 6%;
+  top: 5%;
   color: var(--acido);
-  -webkit-text-stroke: 0.6cqw var(--tinta);
-  paint-order: stroke fill;
-  letter-spacing: -0.02em;
+  filter: drop-shadow(0.6cqw 0.6cqw 0 var(--tinta));
 }
 
 .portadaNum {

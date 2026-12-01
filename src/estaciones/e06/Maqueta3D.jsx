@@ -8,6 +8,7 @@ import { revista } from '../../content/revista.js'
 import { resolverMedio } from '../../lib/medios.js'
 import { arteURI } from '../../lib/arte.js'
 import { useExperiencia } from '../../context/Experiencia.jsx'
+import Identificador from '../../components/graficos/Identificador.jsx'
 import s from './Maqueta3D.module.css'
 
 export function Portada({ src }) {
@@ -16,7 +17,9 @@ export function Portada({ src }) {
   return (
     <div className={s.portada}>
       <img className={s.portadaArte} src={arteURI('portada-41', 'ojo', { w: 600, h: 820 })} alt="" draggable={false} />
-      <span className={s.portadaMarca}>LOGOS</span>
+      <span className={s.portadaMarca}>
+        <Identificador decorativo />
+      </span>
       <span className={s.portadaNum}>
         N.º <b>41</b>
       </span>

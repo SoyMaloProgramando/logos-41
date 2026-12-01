@@ -86,11 +86,12 @@ src/
 - **Acento por estación:** lima (01, 02, 06), magenta (03), cian (04) y naranja (05).
 - **Tipografías:** *Climate Crisis* (logotipo, números gigantes y letras A-B-C), *Unbounded* (titulares, botones y cintas), *Instrument Sans* (texto) y *Space Mono* (etiquetas). Todas con licencia SIL Open Font License 1.1.
 - **Efectos:** desfase cromático magenta/cian, texto con degradado ácido, sombra lima + magenta en botones y tarjetas, palabras que entran con desenfoque.
+- **Identificador:** el logo de LOGOS, vectorizado a partir de la imagen del equipo, está en `src/assets/identificador/identificador-logos.svg` (blanco, para usar en otras piezas) y como componente en `src/components/graficos/Identificador.jsx`. Aparece en la cabecera, en la portada, en la revista 3D y en el cierre.
 
 ## 6. Interacciones
 
 - **Cursor mancha:** una gota lima que sigue al mouse por toda la página, cambia de forma y se estira con el movimiento (en celulares no aparece).
-- **01:** el ojo psicodélico (la imagen del ojo neón animada en WebGL) mira al cursor, parpadea solo, contrae la pupila cuando el cursor se acerca, se dilata sobre el botón y cambia de color y lanza una onda al hacer clic. Las letras de LOGOS saltan y se vuelven lima al pasar el cursor.
+- **01:** el ojo psicodélico (la imagen del ojo neón animada en WebGL) mira al cursor, parpadea solo, contrae la pupila cuando el cursor se acerca, se dilata sobre el botón y cambia de color y lanza una onda al hacer clic. Cada parte del identificador de LOGOS salta y se vuelve lima al pasar el cursor, y la espiral de la O da una vuelta.
 - **02:** revista abierta junto a la cita, cinta magenta e índice A-B-C.
 - **03:** proceso desplegable, galería de referentes con visor y contador, paleta que se expande (clic = copiar el color) y laboratorio para deformar letras.
 - **04:** línea de tiempo de seis etapas (con un pliego ilustrativo que cambia en cada paso mientras no haya fotos) y archivo en polaroids que recuperan el color.
