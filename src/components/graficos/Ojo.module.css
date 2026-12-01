@@ -1,0 +1,37 @@
+.ojo {
+  overflow: visible;
+  flex: none;
+}
+
+.globo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-elastica), opacity 0.2s;
+}
+
+.parpado {
+  transition: opacity 0.2s;
+}
+
+.abierto .parpado {
+  opacity: 0;
+}
+
+.dormido .globo {
+  transform: scaleY(0.04);
+  opacity: 0;
+}
+
+.dormido .parpado {
+  opacity: 1;
+}
+
+.parpadeo {
+  animation: parpadeo 0.2s ease-in-out;
+}
+
+@keyframes parpadeo {
+  50% {
+    transform: scaleY(0.06);
+  }
+}

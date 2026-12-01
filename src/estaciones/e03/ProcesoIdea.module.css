@@ -1,0 +1,134 @@
+.proceso {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: start;
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.izquierda {
+  position: sticky;
+  top: calc(var(--hud-h) + 2rem);
+  display: grid;
+  justify-items: start;
+}
+
+.etiqueta {
+  margin-bottom: 1.4rem;
+}
+
+.titulo {
+  font-size: clamp(2.4rem, 1rem + 4.6vw, 5.6rem);
+  line-height: 0.95;
+  max-width: 10ch;
+}
+
+.pastillas {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2.2rem;
+  width: min(100%, 22rem);
+}
+
+.pastilla {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--apagado);
+  transition: background-color 0.3s, transform 0.3s var(--ease-out);
+}
+
+.pastilla:hover {
+  transform: scaleY(1.7);
+}
+
+.pastillaActiva {
+  background: var(--fucsia);
+}
+
+.pasos {
+  display: grid;
+  gap: 1rem;
+}
+
+.paso {
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  background: color-mix(in oklab, var(--tarjeta) 60%, transparent);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  overflow: hidden;
+}
+
+.paso:hover {
+  border-color: color-mix(in oklab, var(--crema) 35%, transparent);
+}
+
+.activo {
+  background: var(--fucsia);
+  border-color: var(--fucsia);
+  color: var(--crema);
+}
+
+.cabeza {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) 2rem;
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(1.3rem, 1rem + 1vw, 1.9rem) clamp(1.2rem, 1rem + 1vw, 1.9rem);
+  text-align: left;
+}
+
+.num {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  padding-top: 0.45rem;
+  color: var(--gris);
+}
+
+.activo .num {
+  color: color-mix(in oklab, var(--crema) 80%, transparent);
+}
+
+.pasoTitulo {
+  font-size: clamp(1.05rem, 0.85rem + 1vw, 1.75rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.activo .icono {
+  transform: rotate(45deg);
+}
+
+.cuerpo {
+  overflow: hidden;
+}
+
+.cuerpo p {
+  padding: 0 clamp(1.2rem, 1rem + 1vw, 1.9rem) clamp(1.4rem, 1rem + 1vw, 1.9rem) calc(clamp(1.2rem, 1rem + 1vw, 1.9rem) + 3.6rem);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.15rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .proceso {
+    grid-template-columns: 1fr;
+  }
+
+  .izquierda {
+    position: static;
+  }
+
+  .cuerpo p {
+    padding-left: clamp(1.2rem, 1rem + 1vw, 1.9rem);
+  }
+}

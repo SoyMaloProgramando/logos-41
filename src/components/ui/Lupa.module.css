@@ -1,0 +1,32 @@
+.lupa {
+  position: relative;
+  touch-action: pan-y;
+  cursor: zoom-in;
+}
+
+.lente {
+  position: absolute;
+  z-index: 3;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--tinta);
+  box-shadow:
+    0 0 0 6px var(--acido),
+    0 18px 40px -10px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+  background: var(--tinta);
+}
+
+.ampliado {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.trama {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(5 11 6 / 0.3) 1.1px, transparent 1.7px) 0 0 / 7px 7px;
+  mix-blend-mode: multiply;
+}

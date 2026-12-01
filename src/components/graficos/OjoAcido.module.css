@@ -1,0 +1,20 @@
+.lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.respaldo {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-radial-gradient(circle at 70% 47%, var(--tarjeta) 0 28px, var(--tinta) 28px 56px);
+}
+
+.respaldoOjo {
+  position: absolute;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--brillo);
+}

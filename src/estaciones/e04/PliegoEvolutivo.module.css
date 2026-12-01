@@ -1,0 +1,131 @@
+.pliego {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.mesa {
+  fill: #12241a;
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.papel {
+  fill: #f6f7e4;
+  stroke: var(--tinta);
+  stroke-width: 2;
+  filter: drop-shadow(10px 12px 0 rgb(0 0 0 / 0.55));
+}
+
+.pregunta {
+  font-family: var(--f-display);
+  font-size: 64px;
+  fill: #16301f;
+}
+
+.caja rect {
+  fill: rgb(22 48 31 / 0.06);
+  stroke: #16301f;
+  stroke-width: 3;
+  stroke-dasharray: 12 8;
+}
+
+.cajaTexto {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: 26px;
+  fill: #16301f;
+  text-anchor: middle;
+}
+
+.margenes rect {
+  fill: none;
+  stroke: #16301f;
+  stroke-width: 2;
+}
+
+.columnas path {
+  stroke: var(--fucsia);
+  stroke-width: 2;
+}
+
+.linea_base path {
+  stroke: #00e0ff;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.marco rect {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2.5;
+}
+
+.marco path {
+  stroke: var(--tinta);
+  stroke-width: 1.5;
+}
+
+.titular {
+  font-family: var(--f-display);
+  font-size: 122px;
+  fill: var(--tinta);
+}
+
+.titularB {
+  font-family: var(--f-display);
+  font-size: 54px;
+  fill: #16301f;
+  letter-spacing: 2px;
+}
+
+.transicionGeo {
+  transition:
+    x 0.6s var(--ease-out),
+    y 0.6s var(--ease-out),
+    width 0.6s var(--ease-out),
+    height 0.6s var(--ease-out);
+}
+
+.correcciones {
+  fill: none;
+  stroke: var(--fucsia);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.correcciones text {
+  fill: var(--fucsia);
+  stroke: none;
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.marcas path {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.sangrado {
+  fill: none;
+  stroke: var(--fucsia);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+.registro circle {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2;
+}
+
+.etiquetaPliego {
+  font-family: var(--f-texto);
+  font-weight: 700;
+  font-size: 18px;
+  fill: var(--tinta);
+}

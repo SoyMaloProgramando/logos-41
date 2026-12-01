@@ -1,0 +1,188 @@
+.equipo {
+  padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(4rem, 2rem + 5vw, 7rem);
+}
+
+.cabeza {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 1rem + 2.5vw, 3.5rem);
+}
+
+.cabezaTitulo {
+  position: relative;
+}
+
+.oculto {
+  position: absolute;
+  left: 0;
+  top: -3.6rem;
+}
+
+.titulo {
+  font-size: clamp(2.2rem, 1rem + 4.2vw, 5.2rem);
+  line-height: 0.95;
+  max-width: 11ch;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  max-width: 30rem;
+}
+
+.filtros button,
+.equiposInterior button {
+  min-height: 42px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--crema) 28%, transparent);
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.filtros button:hover,
+.equiposInterior button:hover {
+  border-color: var(--naranja);
+}
+
+.filtros button[aria-pressed='true'] {
+  background: var(--naranja);
+  border-color: var(--naranja);
+  color: var(--tinta);
+}
+
+.equipos {
+  overflow: hidden;
+}
+
+.equiposInterior {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 2rem;
+}
+
+.equiposInterior button {
+  min-height: 36px;
+  padding: 0 0.9rem;
+  font-size: 0.64rem;
+}
+
+.equiposInterior button[aria-pressed='true'] {
+  background: var(--crema);
+  border-color: var(--crema);
+  color: var(--tinta);
+}
+
+/* ——— Tarjetas en columnas escalonadas ——— */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 0.8rem + 1.6vw, 2.25rem) clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  padding-bottom: 3rem;
+}
+
+.celda:nth-child(4n + 2) .desfase,
+.celda:nth-child(4n + 4) .desfase {
+  transform: translateY(2.8rem);
+}
+
+.nota {
+  margin-top: 2.5rem;
+}
+
+/* ——— Colaboraciones ——— */
+.colaboraciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--borde);
+}
+
+.colab {
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4.5rem) var(--margen);
+  overflow: hidden;
+}
+
+.colab + .colab {
+  border-left: 1px solid var(--borde);
+}
+
+.colabNum {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--gris);
+  margin-bottom: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+.colabTitulo {
+  font-size: clamp(1.6rem, 0.6rem + 2.4vw, 3.3rem);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.colabTexto {
+  margin-top: 1.4rem;
+  max-width: 32rem;
+  line-height: 1.5;
+}
+
+.reservado {
+  color: var(--gris);
+}
+
+@media (max-width: 1100px) {
+  .rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .celda:nth-child(4n + 2) .desfase,
+  .celda:nth-child(4n + 4) .desfase {
+    transform: none;
+  }
+
+  .celda:nth-child(3n + 2) .desfase {
+    transform: translateY(2.4rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .cabeza {
+    grid-template-columns: 1fr;
+  }
+
+  .filtros {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .colaboraciones {
+    grid-template-columns: 1fr;
+  }
+
+  .colab + .colab {
+    border-left: 0;
+    border-top: 1px solid var(--borde);
+  }
+}
+
+@media (max-width: 720px) {
+  .rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .celda:nth-child(3n + 2) .desfase {
+    transform: none;
+  }
+
+  .celda:nth-child(2n) .desfase {
+    transform: translateY(1.8rem);
+  }
+}

@@ -1,0 +1,112 @@
+.seccion {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.cabeza {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(1.8rem, 1rem + 2vw, 3rem);
+}
+
+.etiqueta {
+  color: var(--acido);
+  margin-bottom: 1rem;
+}
+
+.titulo {
+  font-size: clamp(2.4rem, 1rem + 5vw, 6.2rem);
+  line-height: 0.95;
+}
+
+.flechas {
+  display: flex;
+  gap: 0.8rem;
+  padding-bottom: 0.4rem;
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in oklab, var(--crema) 40%, transparent);
+  transition: transform 0.35s var(--ease-elastica), border-color 0.2s, box-shadow 0.3s;
+}
+
+.flecha:hover {
+  transform: scale(1.08);
+  border-color: var(--crema);
+}
+
+.flechaLlena {
+  border: 0;
+  background: var(--acido);
+  color: var(--tinta);
+  box-shadow: 6px 6px 0 var(--fucsia);
+}
+
+.pista {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margen);
+  padding: 0.5rem var(--margen) 1.5rem;
+  scrollbar-width: none;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+.pista:focus-visible {
+  outline-offset: -4px;
+}
+
+.item {
+  flex: none;
+  width: min(78vw, 56rem);
+  scroll-snap-align: start;
+}
+
+.tarjeta {
+  display: block;
+  width: 100%;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.tarjeta:hover,
+.tarjeta:focus-visible {
+  box-shadow: var(--sombra-acido);
+  transform: translate(-3px, -3px);
+}
+
+.pie {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--crema);
+}
+
+.pie span {
+  font-family: var(--f-mono);
+  color: var(--acido);
+}
+
+@media (max-width: 640px) {
+  .item {
+    width: 86vw;
+  }
+
+  .flecha {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+}

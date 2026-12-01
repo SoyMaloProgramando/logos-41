@@ -1,0 +1,44 @@
+.anillos {
+  position: absolute;
+  z-index: -1;
+  left: -12vw;
+  top: 2vh;
+  width: clamp(26rem, 18rem + 30vw, 52rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.anillosGiro {
+  width: 100%;
+  height: 100%;
+  animation: girar-lento 90s linear infinite;
+}
+
+.anillosSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.anilloA {
+  stroke: color-mix(in oklab, var(--cian) 30%, var(--tinta));
+}
+
+.anilloB {
+  stroke: color-mix(in oklab, var(--cian) 18%, var(--tinta));
+}
+
+@keyframes girar-lento {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.laboratorio {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(5rem, 3rem + 5vw, 8rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anillosGiro {
+    animation: none;
+  }
+}

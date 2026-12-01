@@ -1,0 +1,208 @@
+.credencial {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  perspective: 900px;
+  transform: rotate(var(--giro));
+  transition: transform 0.45s var(--ease-elastica);
+  scroll-margin-top: calc(var(--hud-h) + 2rem);
+}
+
+.credencial:hover,
+.credencial:focus-within {
+  transform: rotate(0deg) translateY(-6px);
+  z-index: 2;
+}
+
+.resaltada {
+  animation: resaltar 1.6s var(--ease-out);
+}
+
+@keyframes resaltar {
+  0%,
+  40% {
+    transform: rotate(0deg) scale(1.05);
+    filter: drop-shadow(0 0 22px var(--acido));
+  }
+}
+
+.interior {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4.45;
+  text-align: left;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+  border-radius: var(--radio);
+}
+
+.volteada {
+  transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + 180deg));
+  transition: transform 0.7s var(--ease-out);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  padding: 0.65rem 0.65rem 1.1rem;
+  background: var(--tarjeta);
+  color: var(--crema);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  transition: box-shadow 0.35s var(--ease-out), border-color 0.35s;
+}
+
+.credencial:hover .cara {
+  border-color: color-mix(in oklab, var(--crema) 30%, transparent);
+  box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.8);
+}
+
+.foto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: calc(var(--radio) - 0.5rem);
+  background: var(--apagado);
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.credencial:hover .foto img {
+  transform: scale(1.05);
+}
+
+.fotoPendiente {
+  background: repeating-radial-gradient(circle at 50% 55%, var(--fucsia) 0 7px, var(--tarjeta) 7px 14px, var(--cian) 14px 21px, var(--tarjeta) 21px 28px, var(--acido) 28px 35px, var(--tarjeta) 35px 42px);
+}
+
+.chip {
+  position: absolute;
+  left: 0.6rem;
+  top: 0.6rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--tinta) 82%, transparent);
+  font-family: var(--f-mono);
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+/* brillo tornasolado que sigue al cursor */
+.brillo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.45) 0%, transparent 42%),
+    linear-gradient(115deg, transparent 20%, color-mix(in oklab, var(--cian) 60%, transparent) 38%, color-mix(in oklab, var(--fucsia) 55%, transparent) 52%, color-mix(in oklab, var(--acido) 55%, transparent) 66%, transparent 82%);
+  background-size: 100% 100%, 220% 220%;
+  background-position: center, var(--mx) var(--my);
+  transition: opacity 0.35s;
+}
+
+.credencial:hover .brillo {
+  opacity: 0.55;
+}
+
+.textos {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0 0.45rem;
+}
+
+.grupo {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: var(--acido);
+}
+
+.nombre {
+  font-size: clamp(0.95rem, 0.8rem + 0.45vw, 1.2rem);
+  line-height: 1.02;
+}
+
+.rol {
+  font-size: 0.86rem;
+  line-height: 1.3;
+  color: var(--gris);
+}
+
+.pendiente {
+  opacity: 0.75;
+}
+
+/* ——— Dorso ——— */
+.dorso {
+  transform: rotateY(180deg);
+  grid-template-rows: auto auto auto auto 1fr auto;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.2rem 1.1rem 1.1rem;
+  background:
+    radial-gradient(circle at 80% 0%, color-mix(in oklab, var(--fucsia) 30%, transparent), transparent 55%),
+    var(--tarjeta);
+}
+
+.dorsoOjo {
+  margin-bottom: 0.3rem;
+}
+
+.dorsoEtiqueta {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: var(--acido);
+}
+
+.dorsoRol {
+  font-size: clamp(1rem, 0.85rem + 0.5vw, 1.25rem);
+  line-height: 1.05;
+}
+
+.dorsoTexto {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--gris);
+}
+
+.dorsoAporte {
+  align-self: start;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  border-top: 1px solid var(--borde);
+  padding-top: 0.6rem;
+}
+
+.dorsoPie {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior,
+  .volteada {
+    transition: none;
+  }
+}

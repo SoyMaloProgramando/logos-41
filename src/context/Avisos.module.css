@@ -1,0 +1,35 @@
+.pila {
+  position: fixed;
+  left: 50%;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  width: min(92vw, 440px);
+}
+
+.aviso {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--acido);
+  color: var(--tinta);
+  box-shadow: 0 0 0 1px var(--acido), 6px 6px 0 var(--fucsia);
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.icono {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+}

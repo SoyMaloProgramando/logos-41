@@ -1,0 +1,189 @@
+/* ——— La revista + la cita ——— */
+.revista {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(4rem, 2rem + 5vw, 7rem);
+}
+
+.tarjeta {
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra-acido);
+  transition: box-shadow 0.35s var(--ease-out);
+}
+
+.tarjeta:hover {
+  box-shadow: var(--sombra-acido-hover);
+}
+
+.cita {
+  position: relative;
+  margin: 0;
+}
+
+.comillas {
+  display: block;
+  font-size: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+  line-height: 0.6;
+  height: 0.5em;
+  color: var(--fucsia);
+  margin-bottom: 1.2rem;
+}
+
+.citaTexto {
+  font-size: clamp(2rem, 1rem + 3.2vw, 3.6rem);
+  line-height: 1.02;
+  max-width: 11ch;
+}
+
+.ojoCita {
+  margin-top: 2rem;
+  margin-left: -1rem;
+  width: max-content;
+}
+
+/* ——— Cinta magenta inclinada ——— */
+.cintaCaja {
+  overflow: hidden;
+  padding-block: 2.5rem;
+}
+
+.cinta {
+  --cinta-bg: var(--fucsia);
+  --cinta-fg: var(--crema);
+  --cinta-peso: 900;
+  --cinta-t: clamp(1.3rem, 1rem + 1.2vw, 1.9rem);
+}
+
+/* ——— Índice A B C ——— */
+.indice {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.indiceCabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.indiceTitulo {
+  color: var(--cian);
+}
+
+.claves {
+  border-top: 1px solid var(--borde);
+}
+
+.clave {
+  display: grid;
+  grid-template-columns: clamp(4.5rem, 3rem + 5vw, 9rem) minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1.2rem clamp(1.2rem, 0.5rem + 2vw, 3rem);
+  align-items: center;
+  padding-block: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  border-bottom: 1px solid var(--borde);
+}
+
+.letra {
+  font-size: clamp(3.2rem, 2rem + 3.5vw, 5.4rem);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--crema);
+  transition:
+    color 0.35s ease,
+    -webkit-text-stroke-color 0.35s ease,
+    transform 0.45s var(--ease-elastica);
+}
+
+.clave:hover .letra {
+  color: var(--acido);
+  -webkit-text-stroke-color: var(--acido);
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.claveCabeza {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.claveEtiqueta {
+  opacity: 0.7;
+  color: var(--crema);
+}
+
+.claveTitulo {
+  font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem);
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.clave:hover .claveTitulo {
+  color: var(--acido);
+}
+
+.claveTexto {
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--gris);
+  max-width: 34rem;
+}
+
+/* ——— Página interior + nota en papel ——— */
+.interior {
+  position: relative;
+  padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(5rem, 3rem + 6vw, 9rem);
+}
+
+.interiorImagen {
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+}
+
+.nota {
+  position: absolute;
+  right: clamp(-1rem, -2vw, 0rem);
+  bottom: clamp(2rem, 1rem + 3vw, 4.5rem);
+  width: min(26rem, 80%);
+  padding: 1.5rem 1.6rem 1.7rem;
+  border-radius: 1.1rem;
+  background: var(--papel);
+  color: var(--papel-tinta);
+  box-shadow: 10px 10px 0 var(--acido);
+  transform: rotate(1.5deg);
+}
+
+.notaTexto {
+  margin-top: 0.6rem;
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+  line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+  .revista {
+    grid-template-columns: 1fr;
+  }
+
+  .citaTexto {
+    max-width: 14ch;
+  }
+
+  .clave {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .claveTexto {
+    grid-column: 2;
+  }
+
+  .nota {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: -2.5rem 1rem 0;
+  }
+}

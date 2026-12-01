@@ -1,0 +1,71 @@
+.frase {
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 0.4rem + 8.4vw, 9.2rem);
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.linea {
+  position: relative;
+  display: block;
+  padding: 0.03em 0;
+}
+
+.crema {
+  color: var(--crema);
+}
+
+.fucsia {
+  color: var(--fucsia);
+}
+
+.acido {
+  color: var(--acido);
+}
+
+.guia {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.36em);
+  height: 0.72em;
+  transform-origin: left center;
+  border-top: 1px solid color-mix(in oklab, var(--cian) 55%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--cian) 55%, transparent);
+  pointer-events: none;
+}
+
+.guia::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed color-mix(in oklab, var(--fucsia) 55%, transparent);
+}
+
+.palabra {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.vuelo {
+  display: inline-block;
+}
+
+.letra {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out), color 0.3s ease;
+}
+
+.letra:hover {
+  transform: translateY(-0.1em);
+  color: var(--acido) !important;
+}
+
+.fucsia .letra:hover {
+  color: var(--cian) !important;
+}

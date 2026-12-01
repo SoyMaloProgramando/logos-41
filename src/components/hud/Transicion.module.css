@@ -1,0 +1,70 @@
+.iris {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-trans);
+  background: var(--tinta);
+  color: var(--crema);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.anillosCaja {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.anillos {
+  position: absolute;
+  width: 260vmax;
+  height: 260vmax;
+  left: -130vmax;
+  top: -130vmax;
+  animation: pulso 1.6s var(--ease-out) both;
+}
+
+@keyframes pulso {
+  from {
+    transform: scale(0.35) rotate(-20deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.texto {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: 0 var(--margen);
+}
+
+.numero {
+  font-family: var(--f-display);
+  font-variation-settings: 'YEAR' 1979;
+  font-size: clamp(6rem, 3rem + 16vw, 17rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--crema);
+}
+
+.etiqueta {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 1rem + 3vw, 3.6rem);
+  line-height: 0.95;
+  max-width: 16ch;
+  text-wrap: balance;
+}

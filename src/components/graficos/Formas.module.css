@@ -1,0 +1,245 @@
+/* Insignia circular */
+.insignia {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.anillo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gira {
+  animation: girar 22s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fondo {
+  fill: var(--insignia-bg, var(--naranja));
+}
+
+.linea {
+  fill: none;
+  stroke: var(--insignia-fg, var(--tinta));
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.textoCirc {
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 16px;
+  fill: var(--insignia-fg, var(--tinta));
+  text-transform: uppercase;
+}
+
+.centro {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Cinta */
+.cinta {
+  position: relative;
+  overflow: hidden;
+  background: var(--cinta-bg, var(--acido));
+  color: var(--cinta-fg, var(--tinta));
+  transform: rotate(var(--inclinacion));
+  width: 106%;
+  margin-left: -3%;
+  padding-block: 0.9rem;
+}
+
+.pista {
+  display: flex;
+  width: max-content;
+  animation: desplazar var(--dur) linear infinite;
+  animation-direction: var(--dir);
+}
+
+.cinta:hover .pista {
+  animation-play-state: paused;
+}
+
+.copia {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--f-titulo);
+  font-weight: var(--cinta-peso, 700);
+  text-transform: uppercase;
+  font-size: var(--cinta-t, clamp(1rem, 0.8rem + 0.9vw, 1.5rem));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rombo {
+  width: 0.62em;
+  height: 0.62em;
+  flex: none;
+  fill: currentColor;
+}
+
+.destello {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+@keyframes desplazar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Marcas de corte */
+.marcas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.esq {
+  position: absolute;
+  width: var(--largo);
+  height: var(--largo);
+}
+
+.esq::before,
+.esq::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+
+.esq::before {
+  width: 100%;
+  height: 1.5px;
+}
+
+.esq::after {
+  width: 1.5px;
+  height: 100%;
+}
+
+/* Cada esquina dibuja una línea horizontal y una vertical que no tocan el formato */
+.esq[data-e='si'],
+.esq[data-e='sd'],
+.esq[data-e='ii'],
+.esq[data-e='id'] {
+  width: calc(var(--largo) + var(--sep));
+  height: calc(var(--largo) + var(--sep));
+}
+
+.esq[data-e='si'] {
+  left: calc((var(--largo) + var(--sep)) * -1);
+  top: calc((var(--largo) + var(--sep)) * -1);
+}
+.esq[data-e='si']::before {
+  display: block;
+  left: 0;
+  bottom: 0;
+  width: var(--largo);
+}
+.esq[data-e='si']::after {
+  right: 0;
+  top: 0;
+  height: var(--largo);
+}
+
+.esq[data-e='sd'] {
+  right: calc((var(--largo) + var(--sep)) * -1);
+  top: calc((var(--largo) + var(--sep)) * -1);
+}
+.esq[data-e='sd']::before {
+  right: 0;
+  bottom: 0;
+  width: var(--largo);
+}
+.esq[data-e='sd']::after {
+  left: 0;
+  top: 0;
+  height: var(--largo);
+}
+
+.esq[data-e='ii'] {
+  left: calc((var(--largo) + var(--sep)) * -1);
+  bottom: calc((var(--largo) + var(--sep)) * -1);
+}
+.esq[data-e='ii']::before {
+  left: 0;
+  top: 0;
+  width: var(--largo);
+}
+.esq[data-e='ii']::after {
+  right: 0;
+  bottom: 0;
+  height: var(--largo);
+}
+
+.esq[data-e='id'] {
+  right: calc((var(--largo) + var(--sep)) * -1);
+  bottom: calc((var(--largo) + var(--sep)) * -1);
+}
+.esq[data-e='id']::before {
+  right: 0;
+  top: 0;
+  width: var(--largo);
+}
+.esq[data-e='id']::after {
+  left: 0;
+  bottom: 0;
+  height: var(--largo);
+}
+
+/* Barra de color */
+.barraColor {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--tinta);
+  width: max-content;
+}
+
+.barraColor span {
+  width: 18px;
+  height: 18px;
+  border-right: 1px solid rgb(5 11 6 / 0.35);
+}
+
+.barraColor span:last-child {
+  border-right: 0;
+}
+
+.gris {
+  background: repeating-linear-gradient(90deg, #050b06 0 2px, #fff 2px 4px);
+}
+
+.gris2 {
+  background: radial-gradient(circle, #050b06 1.3px, #fff 1.6px) 0 0 / 4px 4px;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.vertical span {
+  border-right: 0;
+  border-bottom: 1px solid rgb(5 11 6 / 0.35);
+}

@@ -1,0 +1,263 @@
+.escena {
+  --w: clamp(210px, 26vw, 400px);
+  --h: calc(var(--w) * 1.366);
+  --d: calc(var(--w) * 0.07);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--h) + 120px);
+  perspective: 1500px;
+}
+
+.flota {
+  animation: flotar 6s var(--ease-in-out) infinite;
+}
+
+@keyframes flotar {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.libro {
+  --ry: -24deg;
+  --rx: 6deg;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s var(--ease-out);
+}
+
+.cara {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.frente,
+.atras {
+  inset: 0;
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  border: 1.5px solid var(--tinta);
+}
+
+.frente {
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.atras {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background:
+    radial-gradient(circle, rgb(5 11 6 / 0.25) 1.4px, transparent 1.9px) 0 0 / 10px 10px,
+    var(--fucsia);
+  display: grid;
+  align-content: space-between;
+  padding: 1.2rem;
+  color: var(--tinta);
+}
+
+.atrasMarca {
+  font-family: var(--f-display);
+  font-size: 1.4rem;
+}
+
+.atrasTexto {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.lomo,
+.canto {
+  width: var(--d);
+  height: var(--h);
+  left: calc(50% - var(--d) / 2);
+  top: 0;
+}
+
+.lomo {
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background: var(--tinta);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.lomo span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--f-display);
+  font-size: calc(var(--d) * 0.42);
+  color: var(--acido);
+  white-space: nowrap;
+}
+
+.canto {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+  background: repeating-linear-gradient(90deg, #f6f7e4 0 2px, #d8dac4 2px 3px);
+}
+
+.cantoSup,
+.cantoInf {
+  width: var(--w);
+  height: var(--d);
+  left: 0;
+  top: calc(50% - var(--d) / 2);
+  background: repeating-linear-gradient(0deg, #f6f7e4 0 2px, #d8dac4 2px 3px);
+}
+
+.cantoSup {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+
+.cantoInf {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+
+.brillo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0.28) 45%, rgb(255 255 255 / 0) 60%);
+  pointer-events: none;
+}
+
+.sombra {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: calc(var(--w) * 1.1);
+  height: 26px;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+  filter: blur(4px);
+  animation: sombra 6s var(--ease-in-out) infinite;
+}
+
+@keyframes sombra {
+  50% {
+    transform: translateX(-50%) scale(0.85);
+    opacity: 0.7;
+  }
+}
+
+/* Portada provisional */
+.portada,
+.portadaReal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portadaReal {
+  object-fit: cover;
+}
+
+.portada {
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--tinta);
+  background: var(--tinta);
+}
+
+.portadaArte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portadaMarca {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 4%;
+  font-family: var(--f-display);
+  font-size: 16.6cqw;
+  line-height: 0.85;
+  color: var(--acido);
+  -webkit-text-stroke: 0.6cqw var(--tinta);
+  paint-order: stroke fill;
+  letter-spacing: -0.02em;
+}
+
+.portadaNum {
+  position: absolute;
+  right: 6%;
+  top: 24%;
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-size: 5cqw;
+  background: var(--crema);
+  border: 0.5cqw solid var(--tinta);
+  border-radius: 999px;
+  padding: 0.6cqw 2.4cqw;
+}
+
+.portadaNum b {
+  font-family: var(--f-display);
+  font-weight: 400;
+}
+
+.portadaLineas {
+  position: absolute;
+  left: 6%;
+  bottom: 11%;
+  font-family: var(--f-display);
+  font-size: 7cqw;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--crema);
+  -webkit-text-stroke: 0.5cqw var(--tinta);
+  paint-order: stroke fill;
+}
+
+.portadaPie {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+  font-family: var(--f-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 2.6cqw;
+  color: var(--crema);
+  background: var(--tinta);
+  padding: 0.6cqw 1.5cqw;
+}
+
+.fpo {
+  position: absolute;
+  left: 6%;
+  top: 31%;
+  font-family: var(--f-mono);
+  font-size: 2.6cqw;
+  text-transform: uppercase;
+  color: var(--crema);
+  background: color-mix(in oklab, var(--tinta) 80%, transparent);
+  padding: 0.5cqw 1.4cqw;
+  border-radius: 1cqw;
+}
+
+.fpo b {
+  font-family: var(--f-display);
+  font-weight: 400;
+  background: var(--tinta);
+  color: var(--acido);
+  padding: 0 1cqw;
+  border-radius: 0.6cqw;
+  margin-right: 0.6cqw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flota,
+  .sombra {
+    animation: none;
+  }
+}

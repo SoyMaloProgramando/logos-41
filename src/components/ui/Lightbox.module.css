@@ -1,0 +1,135 @@
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  background: color-mix(in oklab, var(--tinta) 88%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.panel {
+  position: relative;
+  width: min(1120px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  background: var(--tarjeta);
+  color: var(--crema);
+  border: 1px solid var(--borde);
+  box-shadow: 0 0 0 1px var(--acido), 12px 12px 0 var(--fucsia);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+
+.media {
+  position: relative;
+  background: var(--tinta);
+  min-height: 260px;
+}
+
+.mediaInterior {
+  height: 100%;
+  display: grid;
+  align-items: center;
+}
+
+.mediaInterior figure {
+  width: 100%;
+  max-height: min(78vh, 720px);
+}
+
+.textos {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  padding-top: clamp(3.5rem, 3rem + 2vw, 4.5rem);
+}
+
+.categoria {
+  font-family: var(--f-mono);
+  font-size: var(--t-2xs);
+  text-transform: uppercase;
+  color: var(--acido);
+}
+
+.titulo {
+  font-family: var(--f-titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem);
+  line-height: 0.98;
+}
+
+.texto {
+  font-size: var(--t-md);
+  line-height: 1.5;
+  color: var(--gris);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.controles button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--borde);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.controles button:hover {
+  background: var(--acido);
+  border-color: var(--acido);
+  color: var(--tinta);
+}
+
+.contador {
+  font-family: var(--f-mono);
+  font-size: var(--t-2xs);
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.cerrar {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--acido);
+  color: var(--tinta);
+  font-family: var(--f-titulo);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.cerrar:hover {
+  background: var(--crema);
+}
+
+@media (max-width: 820px) {
+  .panel {
+    grid-template-columns: 1fr;
+  }
+
+  .textos {
+    padding-top: 1.4rem;
+  }
+
+  .mediaInterior figure {
+    max-height: 52vh;
+  }
+}

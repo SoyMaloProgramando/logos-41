@@ -1,0 +1,82 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+
+.cursor[data-visible='si'] {
+  opacity: 1;
+}
+
+.estiro {
+  display: block;
+  width: 0;
+  height: 0;
+}
+
+.mancha {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  background: var(--acido);
+  border-radius: 62% 38% 46% 54% / 46% 58% 42% 54%;
+  animation: mancha 14s ease-in-out infinite;
+  transition: transform 0.4s var(--ease-elastica);
+}
+
+.cursor[data-estado='activo'] .mancha {
+  transform: scale(1.75);
+}
+
+.cursor[data-presion='si'] .mancha {
+  transform: scale(0.7);
+  transition-duration: 0.12s;
+}
+
+@keyframes mancha {
+  0%,
+  100% {
+    border-radius: 62% 38% 46% 54% / 46% 58% 42% 54%;
+  }
+  33% {
+    border-radius: 40% 60% 62% 38% / 55% 38% 62% 45%;
+  }
+  66% {
+    border-radius: 55% 45% 35% 65% / 38% 62% 38% 62%;
+  }
+}
+
+.pista {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--acido);
+  color: var(--tinta);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pista[data-visible='si'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mancha {
+    animation: none;
+  }
+}

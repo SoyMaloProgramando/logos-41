@@ -1,0 +1,118 @@
+.intro {
+  position: relative;
+  padding-top: calc(var(--hud-h) + clamp(3.5rem, 2rem + 7vw, 8rem));
+  padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.numero {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--hud-h) - 1.5rem);
+  right: -0.06em;
+  font-size: clamp(10rem, 3rem + 22vw, 24rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--fg);
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.intro[data-alinear='derecha'] .numero {
+  right: auto;
+  left: -0.06em;
+}
+
+.contenido {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.intro[data-alinear='derecha'] .contenido {
+  justify-items: end;
+  text-align: right;
+}
+
+.etiqueta {
+  margin-bottom: 1.4rem;
+}
+
+.titulo {
+  font-size: clamp(2.6rem, 1rem + 6.5vw, 7.6rem);
+  line-height: 0.92;
+  max-width: 14ch;
+}
+
+.linea {
+  display: block;
+}
+
+.palabraCaja {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.entrada {
+  margin-top: clamp(1.4rem, 1rem + 1.5vw, 2.2rem);
+  max-width: 36rem;
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--suave);
+  text-wrap: pretty;
+}
+
+/* Indicación de desplazamiento */
+.indicacion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--f-mono);
+  font-size: var(--t-2xs);
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.raton {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid currentColor;
+  border-radius: 12px;
+}
+
+.raton span {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: rueda 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes rueda {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro[data-alinear='derecha'] .contenido {
+    padding-right: 2.75rem;
+  }
+}

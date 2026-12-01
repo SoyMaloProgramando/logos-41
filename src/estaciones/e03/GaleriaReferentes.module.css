@@ -1,0 +1,253 @@
+.galeria {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.cabeza {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 1rem + 2vw, 3rem);
+}
+
+.etiqueta {
+  color: var(--acido);
+  margin-bottom: 1.2rem;
+}
+
+.titulo {
+  font-size: clamp(2.2rem, 1rem + 4.4vw, 5.4rem);
+  line-height: 0.95;
+}
+
+.titulo > span > span:last-child {
+  color: var(--fucsia);
+}
+
+.contador {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.puntos {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.puntos i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--apagado);
+  transition: background-color 0.3s, transform 0.3s var(--ease-elastica);
+}
+
+.puntos .puntoVisto {
+  background: var(--acido);
+  transform: scale(1.15);
+}
+
+/* ——— Mosaico ——— */
+.mosaico {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: repeat(2, clamp(13rem, 9rem + 9vw, 20rem)) clamp(14rem, 9rem + 11vw, 22rem);
+  grid-template-areas:
+    'cromo espiral tipo'
+    'cromo formas tipo'
+    'ojo ojo ojo';
+  gap: clamp(0.75rem, 0.5rem + 0.8vw, 1.25rem);
+}
+
+.celda {
+  min-height: 0;
+}
+
+.tarjeta {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  background: var(--apagado);
+  text-align: left;
+  isolation: isolate;
+  transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.tarjeta:hover,
+.tarjeta:focus-visible {
+  box-shadow: var(--sombra-acido);
+  transform: translate(-3px, -3px);
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out), filter 0.5s;
+}
+
+.tarjeta:hover .img {
+  transform: scale(1.06);
+  filter: saturate(1.25);
+}
+
+.sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in oklab, var(--tinta) 88%, transparent) 0%, color-mix(in oklab, var(--tinta) 30%, transparent) 38%, transparent 62%);
+  pointer-events: none;
+}
+
+.textos {
+  position: absolute;
+  left: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+  right: 4.5rem;
+  bottom: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+  display: grid;
+  gap: 0.3rem;
+}
+
+.categoria {
+  font-family: var(--f-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  color: var(--acido);
+}
+
+.nombre {
+  font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.7rem);
+  line-height: 1;
+  color: var(--crema);
+}
+
+.mas {
+  position: absolute;
+  right: clamp(0.9rem, 0.7rem + 0.6vw, 1.3rem);
+  bottom: clamp(0.9rem, 0.7rem + 0.6vw, 1.3rem);
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--crema);
+  color: var(--tinta);
+  transition: transform 0.4s var(--ease-elastica), background-color 0.2s;
+}
+
+.tarjeta:hover .mas {
+  transform: rotate(90deg) scale(1.08);
+  background: var(--acido);
+}
+
+.vista .mas {
+  background: var(--acido);
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.notaVisor {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+/* ——— Arte tipográfico provisional ——— */
+.arteTipo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in oklab, var(--acido) 18%, var(--tinta)) 0%, var(--tinta) 70%);
+}
+
+.filtroSvg {
+  position: absolute;
+}
+
+.tipoLetras {
+  position: absolute;
+  inset: -10% -6%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  font-family: var(--f-display);
+  font-variation-settings: 'YEAR' 2050;
+  color: var(--acido);
+  line-height: 0.82;
+  text-align: center;
+  transform: rotate(-4deg);
+  transition: transform 0.8s var(--ease-out);
+}
+
+.tipoLetras span {
+  display: block;
+  font-size: clamp(3.4rem, 2rem + 4.5vw, 7rem);
+  text-shadow: 0.05em 0.04em 0 color-mix(in oklab, var(--acido) 30%, var(--tinta));
+}
+
+.tipoLetras span:nth-child(2) {
+  color: var(--crema);
+  font-variation-settings: 'YEAR' 2030;
+}
+
+.tipoLetras span:nth-child(3) {
+  color: var(--fucsia);
+  font-size: clamp(4.5rem, 3rem + 6vw, 9rem);
+}
+
+.tarjeta:hover .tipoLetras {
+  transform: rotate(-1deg) scale(1.06);
+}
+
+@media (max-width: 900px) {
+  .cabeza {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mosaico {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, clamp(12rem, 8rem + 14vw, 18rem)) clamp(12rem, 8rem + 16vw, 18rem);
+    grid-template-areas:
+      'cromo espiral'
+      'cromo formas'
+      'tipo tipo'
+      'ojo ojo';
+  }
+}
+
+@media (max-width: 520px) {
+  .mosaico {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: 16rem;
+    grid-template-areas: none;
+  }
+
+  .celda {
+    grid-area: auto !important;
+  }
+}

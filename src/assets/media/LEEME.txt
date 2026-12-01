@@ -1,0 +1,19 @@
+IMÁGENES REALES DE LOGOS 41
+===========================
+
+1. Copia aquí las imágenes (puedes usar subcarpetas, por ejemplo:
+   estacion-02/, estacion-03/, estacion-04/, personas/, resultado/).
+2. En el archivo de contenido de la estación (carpeta src/content) escribe
+   la ruta desde esta carpeta. Ejemplo:
+
+      imagenRevista: 'estacion-02/revista-abierta.jpg'
+
+3. Guarda: la página se actualiza sola (npm run dev) y al compilar
+   (npm run build) Vite optimiza e incluye las imágenes.
+
+Recomendaciones: JPG o WebP, máximo 1600 px en el lado mayor,
+idealmente menos de 300 KB por imagen.
+
+ojo-neon.webp es la imagen del ojo psicodélico que se anima en la portada
+(y aparece en la galería de referentes como "El ojo como símbolo").
+personas/docente-01.webp es la foto del docente en blanco y negro.

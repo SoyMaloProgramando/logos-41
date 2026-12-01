@@ -1,0 +1,130 @@
+/*
+  SISTEMA VISUAL — LOGOS 41
+  Paleta, tipografías y efectos de la página original (Lovable), afinados.
+  Todo el recorrido vive sobre el mismo fondo profundo; cada estación cambia
+  solo su color de acento (etiquetas, detalles). Algunas secciones usan "papel".
+  Los colores se repiten en src/lib/paleta.js para el ojo WebGL y el arte provisional:
+  si cambias uno aquí, cámbialo también allá.
+*/
+:root {
+  /* Paleta base (hex = respaldo; abajo se redefine en oklch para pantallas de gama amplia) */
+  --tinta: #050b06;        /* Fondo profundo */
+  --tarjeta: #0d170f;      /* Superficie de tarjetas */
+  --apagado: #131e15;      /* Superficie secundaria */
+  --crema: #f6f7e4;        /* Texto principal */
+  --gris: #aeb49f;         /* Texto secundario */
+  --acido: #b9ff15;        /* Lima ácido: energía, titulares */
+  --fucsia: #ff00ab;       /* Magenta: contraste, acentos */
+  --cian: #00e0ff;         /* Cian eléctrico: profundidad */
+  --naranja: #ff8000;      /* Naranja llama: calidez, detalles */
+  --papel: #f5f2e3;        /* Papel */
+  --papel-tinta: #071009;  /* Texto sobre papel */
+  --borde: rgb(249 249 230 / 0.16);
+
+  /* Alias de la versión anterior (algunos componentes los usan) */
+  --lavanda: var(--crema);
+  --violeta: var(--apagado);
+
+  /* Degradado y sombras de la página original */
+  --grad-acido: linear-gradient(115deg, var(--acido) 0%, var(--cian) 35%, var(--fucsia) 68%, var(--naranja) 100%);
+  --sombra-acido: 0 0 0 1px var(--acido), 8px 8px 0 0 var(--fucsia);
+  --sombra-acido-hover: 0 0 0 1px var(--acido), 14px 14px 0 0 var(--cian);
+  --brillo: 0 0 60px -10px var(--acido);
+
+  /* Tipografía */
+  --f-display: 'Climate Crisis Variable', 'Arial Black', Impact, sans-serif;
+  --f-titulo: 'Unbounded Variable', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --f-texto: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --t-2xs: 0.7rem;
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: 1.0625rem;
+  --t-md: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  --t-lg: clamp(1.4rem, 1.15rem + 1vw, 2.1rem);
+  --t-xl: clamp(2rem, 1.2rem + 3vw, 4rem);
+  --t-2xl: clamp(2.5rem, 1.2rem + 5vw, 5.4rem);
+  --t-display: clamp(3.2rem, 0.8rem + 12vw, 13.75rem);
+
+  /* Espacio y retícula */
+  --margen: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --ancho: 1400px;
+  --hud-h: 72px;
+  --gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --seccion: clamp(5rem, 3rem + 7vw, 9rem);
+  --radio: 1.5rem;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-elastica: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Capas */
+  --z-cursor: 95;
+  --z-trans: 90;
+  --z-modal: 80;
+  --z-toast: 85;
+  --z-hud: 50;
+  --z-grano: 45;
+}
+
+@supports (color: oklch(0% 0 0)) {
+  :root {
+    --tinta: oklch(14% 0.018 150);
+    --tarjeta: oklch(19% 0.022 150);
+    --apagado: oklch(22% 0.022 150);
+    --crema: oklch(97% 0.025 110);
+    --gris: oklch(76% 0.03 120);
+    --acido: oklch(93% 0.24 128);
+    --fucsia: oklch(68% 0.29 352);
+    --cian: oklch(83% 0.15 212);
+    --naranja: oklch(75% 0.2 52);
+    --papel: oklch(96% 0.02 100);
+    --papel-tinta: oklch(16% 0.02 150);
+    --borde: oklch(97% 0.025 110 / 0.16);
+  }
+}
+
+/*
+  Salas: cada estación declara data-tema. El fondo es el mismo en todas;
+  cambia el acento (--acento) de etiquetas y detalles.
+*/
+[data-tema] {
+  --bg: var(--tinta);
+  --fg: var(--crema);
+  --suave: var(--gris);
+  --linea: var(--borde);
+  --sup: var(--tarjeta);
+  --sup2: var(--apagado);
+  --a1: var(--acido);
+  --a2: var(--fucsia);
+  --a3: var(--cian);
+  --a4: var(--naranja);
+  --sobre-a1: var(--tinta);
+  --acento: var(--acido);
+}
+
+[data-tema='fucsia'] {
+  --acento: var(--fucsia);
+}
+
+[data-tema='cian'] {
+  --acento: var(--cian);
+}
+
+[data-tema='naranja'] {
+  --acento: var(--naranja);
+}
+
+/* Secciones sobre papel (archivo del proceso, notas) */
+[data-tema='papel'] {
+  --bg: var(--papel);
+  --fg: var(--papel-tinta);
+  --suave: color-mix(in oklab, var(--papel-tinta) 72%, transparent);
+  --linea: color-mix(in oklab, var(--papel-tinta) 16%, transparent);
+  --sup: color-mix(in oklab, var(--papel) 88%, var(--papel-tinta));
+  --sup2: color-mix(in oklab, var(--papel) 80%, var(--papel-tinta));
+  --acento: var(--papel-tinta);
+  --sobre-a1: var(--papel-tinta);
+}

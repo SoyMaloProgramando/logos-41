@@ -1,0 +1,222 @@
+.portada {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lienzoCaja {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.lienzo {
+  width: 100%;
+  height: 100%;
+}
+
+.velo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 30% at 76% 74%, color-mix(in oklab, var(--tinta) 88%, transparent) 0%, color-mix(in oklab, var(--tinta) 70%, transparent) 45%, transparent 100%),
+    linear-gradient(to top, var(--tinta) 0%, color-mix(in oklab, var(--tinta) 55%, transparent) 14%, transparent 34%),
+    linear-gradient(to right, color-mix(in oklab, var(--tinta) 45%, transparent) 0%, transparent 42%);
+}
+
+@media (max-width: 899px) {
+  .velo {
+    background:
+      linear-gradient(to bottom, transparent 0%, transparent calc(var(--hud-h) + min(70vw, 44svh)), color-mix(in oklab, var(--tinta) 80%, transparent) calc(var(--hud-h) + min(96vw, 62svh)), var(--tinta) 100%);
+  }
+}
+
+.nota {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--hud-h) + 0.6rem);
+  right: var(--margen);
+  font-size: 0.56rem;
+}
+
+.ojito {
+  position: absolute;
+  z-index: 2;
+  left: 42%;
+  top: calc(var(--hud-h) + 3vh);
+  pointer-events: none;
+}
+
+.contenido {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: calc(var(--hud-h) + clamp(3rem, 1rem + 9vh, 8rem));
+  padding-bottom: clamp(2rem, 1rem + 3vh, 3.5rem);
+}
+
+.etiqueta {
+  margin-bottom: 0.9rem;
+}
+
+.marcaCaja {
+  margin: 0;
+  font-weight: 400;
+}
+
+.marca {
+  font-size: clamp(3.4rem, 0.4rem + 13.6vw, 13.75rem);
+  line-height: 0.8;
+  color: var(--crema);
+  margin-left: -0.04em;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
+  gap: 2rem clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: end;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.izquierda {
+  display: grid;
+  gap: 1.6rem;
+  justify-items: start;
+}
+
+.insignia {
+  --insignia-bg: var(--naranja);
+  --insignia-fg: var(--tinta);
+}
+
+.insigniaNum {
+  font-family: var(--f-display);
+  font-variation-settings: 'YEAR' 1979;
+  font-size: 2.7rem;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.concepto {
+  font-family: var(--f-titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 0.8rem + 2.8vw, 3.9rem);
+  line-height: 0.98;
+}
+
+.barra {
+  color: var(--crema);
+  font-weight: 300;
+}
+
+.psicodelia {
+  color: var(--fucsia);
+}
+
+.derecha {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  padding-bottom: 0.4rem;
+}
+
+.oculto {
+  position: absolute;
+  left: -4rem;
+  top: -0.4rem;
+}
+
+.invitacion {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.85rem);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.texto {
+  color: color-mix(in oklab, var(--crema) 82%, var(--gris));
+  max-width: 31rem;
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px var(--tinta), 0 0 2px var(--tinta);
+}
+
+.invitacion {
+  text-shadow: 0 2px 18px var(--tinta);
+}
+
+.accion {
+  margin-top: 0.6rem;
+}
+
+.cinta {
+  position: relative;
+  z-index: 2;
+}
+
+/* ——— Móvil y tableta vertical: el ojo arriba, la portada debajo ——— */
+@media (max-width: 899px) {
+  .contenido {
+    align-self: start;
+    padding-top: calc(var(--hud-h) + min(92vw, 58svh) - 2.4rem);
+  }
+
+  .marca {
+    font-size: clamp(2.8rem, 16.6vw, 9.5rem);
+  }
+
+  .fila {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .izquierda {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .insignia {
+    width: 112px;
+    height: 112px;
+  }
+
+  .insignia > div {
+    transform: scale(0.75);
+    transform-origin: 0 0;
+  }
+
+  .concepto {
+    font-size: clamp(1.3rem, 0.4rem + 5vw, 2.6rem);
+  }
+
+  .ojito {
+    left: auto;
+    right: 6%;
+    top: calc(var(--hud-h) + min(80vw, 50svh));
+  }
+
+  .ojito svg {
+    width: 64px;
+    height: auto;
+  }
+
+  .oculto {
+    position: static;
+    justify-self: end;
+    margin-bottom: -0.5rem;
+  }
+
+  .nota {
+    top: calc(var(--hud-h) + 0.2rem);
+  }
+}

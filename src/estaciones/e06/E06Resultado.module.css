@@ -1,0 +1,200 @@
+/* ——— La revista ——— */
+.escenario {
+  padding-block: 0 clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.marco {
+  position: relative;
+  border-radius: calc(var(--radio) * 1.4);
+  overflow: hidden;
+  background: var(--tarjeta);
+  border: 1px solid color-mix(in oklab, var(--acido) 55%, transparent);
+  box-shadow: 0 0 80px -18px var(--acido), inset 0 0 60px -30px var(--acido);
+  min-height: clamp(26rem, 16rem + 30vw, 44rem);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.anillos {
+  position: absolute;
+  z-index: -1;
+  width: 170%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+.anillos svg {
+  width: 100%;
+  height: 100%;
+  animation: girar-anillos 120s linear infinite;
+}
+
+@keyframes girar-anillos {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.insignia {
+  position: absolute;
+  right: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  display: grid;
+  place-items: center;
+  place-content: center;
+  width: clamp(6.5rem, 5rem + 4vw, 9.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fucsia);
+  color: var(--crema);
+  font-family: var(--f-titulo);
+  font-weight: 900;
+  font-size: clamp(0.9rem, 0.75rem + 0.5vw, 1.25rem);
+  line-height: 1.05;
+  text-align: center;
+  rotate: -14deg;
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+
+.nota {
+  margin-top: 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* ——— Mira de cerca ——— */
+.detalles {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.etiquetaFucsia {
+  color: var(--fucsia);
+}
+
+.etiquetaCian {
+  color: var(--cian);
+}
+
+.tituloSeccion {
+  font-size: clamp(2.4rem, 1rem + 5vw, 6.2rem);
+  line-height: 0.95;
+  margin-bottom: 1rem;
+}
+
+/* ——— Reflexión y botones ——— */
+.reflexionSeccion {
+  border-top: 1px solid var(--borde);
+  padding-block: clamp(4rem, 2rem + 6vw, 8rem);
+}
+
+.reflexionRejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
+  align-items: end;
+}
+
+.reflexion {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.reflexionTexto {
+  font-family: var(--f-titulo);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.5rem);
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+.capitular {
+  float: left;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  margin: 0.12em 0.25em 0 0;
+  border-radius: 0.2em;
+  background: var(--acido);
+  color: var(--tinta);
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 2.1em;
+  line-height: 1;
+}
+
+.acciones {
+  display: grid;
+  justify-items: stretch;
+  gap: 1rem;
+}
+
+.acciones > :global(.etiqueta) {
+  margin-bottom: 0.4rem;
+}
+
+.pendiente {
+  text-align: center;
+  margin-top: -0.4rem;
+}
+
+.recorrer {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--crema);
+  transition: color 0.2s;
+}
+
+.recorrer:hover {
+  color: var(--acido);
+}
+
+.recorrer:hover svg {
+  transform: rotate(-200deg);
+}
+
+.recorrer svg {
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* ——— Frase final ——— */
+.final {
+  border-top: 1px solid var(--borde);
+  padding-block: clamp(4rem, 2rem + 6vw, 8rem);
+  overflow: hidden;
+}
+
+.finalCabeza {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+@media (max-width: 900px) {
+  .reflexionRejilla {
+    grid-template-columns: 1fr;
+  }
+}
